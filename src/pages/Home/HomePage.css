@@ -4,6 +4,7 @@
   margin: 0 auto;
   padding: 32px 20px 64px;
   color: #18243b;
+  text-align: left;
 }
 
 .home-page__intro {
@@ -25,6 +26,7 @@
   margin: 0 0 12px;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   line-height: 1.2;
+  color: #18243b;
 }
 
 .home-page__intro > p:last-child {
@@ -32,9 +34,7 @@
   color: #485972;
 }
 
-.home-page__catalog {
-  margin-top: 36px;
-}
+.home-page__catalog { margin-top: 36px; }
 
 .home-page__heading {
   display: flex;
@@ -44,14 +44,32 @@
   margin-bottom: 20px;
 }
 
-.home-page__heading h2 {
-  margin: 0;
-  font-size: 1.5rem;
+.home-page__heading h2 { margin: 0; font-size: 1.5rem; color: #18243b; }
+.home-page__heading span { color: #536278; font-size: 0.875rem; }
+
+.home-page__filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-.home-page__heading span {
-  color: #536278;
-  font-size: 0.875rem;
+.home-page__filter label { font-weight: 600; }
+
+.home-page__filter select {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #b9c5d6;
+  border-radius: 8px;
+  background: #fff;
+  color: #18243b;
+  font: inherit;
+}
+
+.home-page__filter select:focus-visible {
+  outline: 3px solid #f6a33d;
+  outline-offset: 2px;
 }
 
 .home-page__empty {
@@ -62,21 +80,46 @@
   text-align: center;
 }
 
-.home-page__empty p {
-  margin: 0;
-  color: #536278;
+.home-page__empty p { margin: 0; color: #536278; }
+
+.home-page__empty button {
+  margin-top: 16px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #19467c;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.home-page__loading > p { margin-bottom: 20px; }
+
+.home-page__skeletons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.home-page__skeleton {
+  height: 320px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #e8edf4, #f5f7fa, #e8edf4);
+  background-size: 200% 100%;
+  animation: home-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes home-loading {
+  to { background-position-x: -200%; }
 }
 
 @media (max-width: 600px) {
-  .home-page {
-    padding: 20px 16px 40px;
-  }
+  .home-page { padding: 20px 16px 40px; }
+  .home-page__intro { padding: 24px 20px; }
+  .home-page__catalog { margin-top: 28px; }
+  .home-page__filter { flex-wrap: wrap; }
+}
 
-  .home-page__intro {
-    padding: 24px 20px;
-  }
-
-  .home-page__catalog {
-    margin-top: 28px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .home-page__skeleton { animation: none; }
 }

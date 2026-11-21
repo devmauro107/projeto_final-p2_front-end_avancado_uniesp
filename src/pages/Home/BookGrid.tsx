@@ -1,9 +1,9 @@
+import type { Livro } from '../../types/Livro/Livro'
 import { BookCard } from '../../components/BookCard'
-import type { BookCardLivro } from '../../components/BookCard'
 import './BookGrid.css'
 
 type BookGridProps = {
-  livros: BookCardLivro[]
+  livros: Livro[]
   onAbrirDetalhes?: (id: string) => void
 }
 

@@ -1,18 +1,11 @@
 import { useState } from 'react'
+import type { MouseEvent } from 'react'
+import type { Livro } from '../../types/Livro/Livro'
 import './BookCard.css'
 
-/**
- * Contrato mínimo de apresentação.
- * A interface Livro do Integrante 2 é estruturalmente compatível com estes campos.
- */
-export interface BookCardLivro {
-  id: string
-  titulo: string
-  autores: string[]
-  capaUrl?: string
-}
+export type BookCardLivro = Pick<Livro, 'id' | 'titulo' | 'autores' | 'capaUrl'>
 
-interface BookCardProps {
+type BookCardProps = {
   livro: BookCardLivro
   onAbrirDetalhes?: (id: string) => void
 }
@@ -20,9 +13,14 @@ interface BookCardProps {
 export function BookCard({ livro, onAbrirDetalhes }: BookCardProps) {
   const [urlComErro, setUrlComErro] = useState<string | null>(null)
   const capaDisponivel = Boolean(livro.capaUrl && livro.capaUrl !== urlComErro)
-  const autores = livro.autores.length > 0
-    ? livro.autores.join(', ')
-    : 'Autor não informado'
+  const autores = livro.autores.length > 0 ? livro.autores.join(', ') : 'Autor não informado'
+
+  function abrirDetalhes(evento: MouseEvent<HTMLAnchorElement>) {
+    if (onAbrirDetalhes) {
+      evento.preventDefault()
+      onAbrirDetalhes(livro.id)
+    }
+  }
 
   return (
     <article className="book-card">
@@ -45,16 +43,14 @@ export function BookCard({ livro, onAbrirDetalhes }: BookCardProps) {
       <div className="book-card__content">
         <h3 className="book-card__title" title={livro.titulo}>{livro.titulo}</h3>
         <p className="book-card__authors" title={autores}>{autores}</p>
-        {onAbrirDetalhes && (
-          <button
-            className="book-card__button"
-            type="button"
-            onClick={() => onAbrirDetalhes(livro.id)}
-            aria-label={`Ver detalhes do livro ${livro.titulo}`}
-          >
-            Ver detalhes
-          </button>
-        )}
+        <a
+          className="book-card__button"
+          href={`/livro/${encodeURIComponent(livro.id)}`}
+          onClick={abrirDetalhes}
+          aria-label={`Ver detalhes do livro ${livro.titulo}`}
+        >
+          Ver detalhes
+        </a>
       </div>
     </article>
   )
