@@ -106,4 +106,40 @@
     .detalhes-metadados {
         justify-content: center;
     }
+
+
+/* Estilo principal do botão de favoritos */
+.botao-favorito {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 11px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Efeito visual ao passar o mouse sobre o botão */
+.botao-favorito:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Aparência do botão quando o livro já está favoritado */
+.botao-favorito.ativo {
+    background: var(--accent);
+    color: white;
+}
+
+/* Efeito ao passar o mouse no botão ativo */
+.botao-favorito.ativo:hover {
+    opacity: 0.85;
+}
+
 }

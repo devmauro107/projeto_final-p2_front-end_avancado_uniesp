@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import type { Livro } from '../../types/Livro/Livro'
 import { LivroService } from '../../services/LivroService'
@@ -26,6 +27,9 @@ export function Details({ idLivro = 'zyTCAlFPjgYC' }: DetailsProps) {
     const [carregando, setCarregando] = useState<boolean>(true);
     const [livro, setLivro] = useState<Livro | null>(null);
     const [erro, setErro] = useState<string | null>(null);
+
+    // Controla se o livro atual já está salvo nos favoritos.
+    const [favoritado, setFavoritado] = useState<boolean>(false);
 
     async function carregarLivro(id: string) {
         try {
@@ -56,6 +60,67 @@ export function Details({ idLivro = 'zyTCAlFPjgYC' }: DetailsProps) {
         carregarLivro(idLivro);
     }, [idLivro]);
 
+    // Verifica se o livro carregado já está salvo na lista de favoritos.
+    useEffect(() => {
+        if (!livro) return;
+
+        const favoritosSalvos = localStorage.getItem('biblioteca-favoritos');
+
+        if (favoritosSalvos) {
+            try {
+                const favoritos: Livro[] = JSON.parse(favoritosSalvos);
+
+                setFavoritado(
+                    favoritos.some((item) => item.id === livro.id)
+                );
+            } catch {
+                setFavoritado(false);
+            }
+        } else {
+            setFavoritado(false);
+        }
+    }, [livro]);
+
+    // Adiciona o livro aos favoritos ou remove caso ele já esteja salvo.
+    function alternarFavorito() {
+        if (!livro) return;
+
+        const favoritosSalvos = localStorage.getItem('biblioteca-favoritos');
+
+        let favoritos: Livro[] = [];
+
+        // Recupera os livros que já estão armazenados no navegador.
+        if (favoritosSalvos) {
+            try {
+                favoritos = JSON.parse(favoritosSalvos);
+            } catch {
+                favoritos = [];
+            }
+        }
+
+        let novaLista: Livro[];
+
+        // Remove o livro caso ele já esteja na lista.
+        if (favoritado) {
+            novaLista = favoritos.filter((item) => item.id !== livro.id);
+        } else {
+            // Adiciona o livro à lista caso ainda não esteja salvo.
+            novaLista = [
+                ...favoritos.filter((item) => item.id !== livro.id),
+                livro
+            ];
+        }
+
+        // Salva a lista atualizada no armazenamento local do navegador.
+        localStorage.setItem(
+            'biblioteca-favoritos',
+            JSON.stringify(novaLista)
+        );
+
+        // Atualiza o estado visual do botão.
+        setFavoritado(!favoritado);
+    }
+
     if (carregando) {
         return <Spinner mensagem="Carregando detalhes do livro..." />;
     }
@@ -71,6 +136,18 @@ export function Details({ idLivro = 'zyTCAlFPjgYC' }: DetailsProps) {
 
                 <div className="detalhes-info">
                     <h1 className="detalhes-titulo">{livro.titulo}</h1>
+
+                    {/* Botão para adicionar ou remover o livro dos favoritos. */}
+                    <button
+                        className={`botao-favorito ${favoritado ? 'ativo' : ''}`}
+                        onClick={alternarFavorito}
+                        aria-pressed={favoritado}
+                    >
+                        {favoritado
+                            ? '♥ Remover dos favoritos'
+                            : '♡ Adicionar aos favoritos'}
+                    </button>
+
                     <p className="detalhes-autores"><strong>Autor(es):</strong> {livro.autores.join(', ')}</p>
                     <p><strong>Editora:</strong> {livro.editora} ({livro.dataPublicacao})</p>
                     <p><strong>Páginas:</strong> {livro.numeroPaginas} | <strong>ISBN:</strong> {livro.isbn}</p>
@@ -82,5 +159,9 @@ export function Details({ idLivro = 'zyTCAlFPjgYC' }: DetailsProps) {
             <h3>Sinopse</h3>
             <p className="detalhes-sinopse-texto">{livro.descricao}</p>
         </div>
+
+        
+
+        
     )
 }
