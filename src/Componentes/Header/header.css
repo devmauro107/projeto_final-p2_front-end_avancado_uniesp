@@ -1,7 +1,10 @@
 
-/* HEADER DA BIBLIOTECA */
+/* CABEÇALHO DA BIBLIOTECA */
 
 .biblioteca-header {
+  --cor-azul: #19467c;
+  --cor-azul-fundo: #eaf1f9;
+
   width: 100%;
   box-sizing: border-box;
   display: flex;
@@ -33,7 +36,7 @@
 }
 
 .biblioteca-logo strong {
-  color: var(--accent);
+  color: var(--cor-azul);
 }
 
 .biblioteca-logo-icone {
@@ -45,7 +48,7 @@
   height: 42px;
   border-radius: 12px;
 
-  background: var(--accent-bg);
+  background: var(--cor-azul-fundo);
   font-size: 23px;
 }
 
@@ -66,20 +69,26 @@
   font-weight: 500;
   text-decoration: none;
 
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.biblioteca-link:hover {
-  color: var(--accent);
-  background: var(--accent-bg);
+.biblioteca-link:hover,
+.biblioteca-link.ativo {
+  color: var(--cor-azul);
+  background: var(--cor-azul-fundo);
 }
 
 .biblioteca-link.ativo {
-  color: var(--accent);
-  background: var(--accent-bg);
   font-weight: 600;
+}
+
+/* MODO ESCURO */
+
+@media (prefers-color-scheme: dark) {
+  .biblioteca-header {
+    --cor-azul: #8bbcf0;
+    --cor-azul-fundo: #26384d;
+  }
 }
 
 /* RESPONSIVIDADE */
@@ -98,10 +107,13 @@
   .biblioteca-navegacao {
     justify-content: center;
     width: 100%;
+    gap: 6px;
   }
 
   .biblioteca-link {
     flex: 1;
     text-align: center;
+    padding: 10px 8px;
+    font-size: 14px;
   }
 }

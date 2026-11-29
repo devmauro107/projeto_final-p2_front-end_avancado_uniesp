@@ -1,39 +1,45 @@
 
-/* FOOTER PRINCIPAL */
+/* RODAPÉ DA BIBLIOTECA */
 
 .biblioteca-footer {
+  --cor-azul: #19467c;
+  --cor-azul-fundo: #eaf1f9;
+  --cor-fundo-footer: #f7f9fc;
+
   width: 100%;
   box-sizing: border-box;
-  padding: 48px 6% 20px;
-
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-
   margin-top: auto;
+  padding: 40px 32px 20px;
+
+  background: var(--cor-fundo-footer);
+  border-top: 1px solid var(--border);
+  color: var(--text-h);
 }
 
-/* CONTEÚDO */
+/* CONTEÚDO PRINCIPAL */
 
 .footer-conteudo {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr 1fr;
-  gap: 40px;
-
-  max-width: 1400px;
+  width: min(100%, 1200px);
   margin: 0 auto;
-  padding-bottom: 40px;
+
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
+
+  padding-bottom: 32px;
 }
 
-/* MARCA */
+/* IDENTIDADE */
 
 .footer-marca h2 {
   color: var(--text-h);
-  font-size: 22px;
+  font-size: 21px;
   margin: 0 0 14px;
+  font-weight: 700;
 }
 
 .footer-marca h2 span {
-  color: var(--accent);
+  color: var(--cor-azul);
 }
 
 .footer-marca p {
@@ -50,51 +56,67 @@
 .footer-repositorio h3 {
   color: var(--text-h);
   font-size: 15px;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
+  font-weight: 700;
 }
 
-/* LINKS E INFORMAÇÕES */
+/* NAVEGAÇÃO */
 
-.footer-links,
-.footer-informacoes,
-.footer-repositorio {
+.footer-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 
-.footer-links a,
-.footer-repositorio a {
+.footer-links a {
   color: var(--text);
   font-size: 14px;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.footer-links a:hover,
-.footer-repositorio a:hover {
-  color: var(--accent);
+.footer-links a:hover {
+  color: var(--cor-azul);
 }
+
+/* INFORMAÇÕES */
 
 .footer-informacoes p {
-  margin: 0;
   color: var(--text);
   font-size: 14px;
+  line-height: 1.8;
 }
 
+/* REPOSITÓRIO */
+
 .footer-repositorio a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+
+  padding: 10px 16px;
+  border-radius: 8px;
+
+  background: var(--cor-azul-fundo);
+  color: var(--cor-azul);
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background 0.2s ease;
+}
+
+.footer-repositorio a:hover {
+  filter: brightness(0.95);
 }
 
 /* RODAPÉ INFERIOR */
 
 .footer-rodape {
-  max-width: 1400px;
+  width: min(100%, 1200px);
   margin: 0 auto;
-
   padding-top: 20px;
   border-top: 1px solid var(--border);
 
@@ -107,32 +129,45 @@
 .footer-rodape p,
 .footer-rodape span {
   color: var(--text);
-  font-size: 12px;
-  margin: 0;
+  font-size: 13px;
+}
+
+/* MODO ESCURO */
+
+@media (prefers-color-scheme: dark) {
+  .biblioteca-footer {
+    --cor-azul: #8bbcf0;
+    --cor-azul-fundo: #26384d;
+    --cor-fundo-footer: #1c2634;
+  }
+
+  .footer-repositorio a:hover {
+    filter: brightness(1.15);
+  }
 }
 
 /* RESPONSIVIDADE */
 
-@media (max-width: 850px) {
+@media (max-width: 800px) {
   .footer-conteudo {
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
+    gap: 30px;
   }
 }
 
 @media (max-width: 500px) {
   .biblioteca-footer {
-    padding: 36px 20px 20px;
+    padding: 32px 20px 20px;
   }
 
   .footer-conteudo {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 26px;
   }
 
   .footer-rodape {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 }

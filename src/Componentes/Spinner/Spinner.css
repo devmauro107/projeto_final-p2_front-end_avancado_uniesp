@@ -12,6 +12,7 @@
   min-height: 280px;
   padding: 40px 16px;
   box-sizing: border-box;
+  background: transparent;
 }
 
 /* CÍRCULO ANIMADO */
@@ -20,9 +21,9 @@
   width: 52px;
   height: 52px;
 
-  border: 5px solid var(--accent-bg);
-  border-top-color: var(--accent);
-  border-right-color: var(--accent);
+  border: 5px solid #eaf1f9;
+  border-top-color: #19467c;
+  border-right-color: #19467c;
 
   border-radius: 50%;
 
@@ -32,7 +33,7 @@
 /* TEXTO */
 
 .biblioteca-loading-texto {
-  color: var(--text);
+  color: #485972;
   font-size: 15px;
   font-weight: 500;
   text-align: center;

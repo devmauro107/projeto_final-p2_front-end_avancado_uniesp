@@ -2,44 +2,49 @@
 /* PÁGINA SOBRE */
 
 .sobre-pagina {
-  width: 100%;
-  max-width: 1200px;
+  --cor-azul: #19467c;
+  --cor-azul-hover: #12365f;
+  --cor-azul-fundo: #eaf1f9;
+  --cor-borda: #dce3ed;
+  --cor-card: #ffffff;
+  --cor-card-suave: #f7f9fc;
+  --cor-texto: #18243b;
+  --cor-texto-secundario: #485972;
+  --cor-texto-terciario: #536278;
+
   box-sizing: border-box;
+  width: min(100%, 1200px);
   margin: 0 auto;
-  padding: 40px 24px 80px;
-  color: var(--text-h);
+  padding: 32px 20px 64px;
+  color: var(--cor-texto);
   text-align: left;
 }
 
 /* APRESENTAÇÃO */
 
 .sobre-hero {
-  background: linear-gradient(
-    120deg,
-    #271338,
-    #603487
-  );
-  border-radius: 22px;
-  padding: 55px 48px;
+  background: linear-gradient(120deg, #19467c, #3976ad);
+  border-radius: 16px;
+  padding: 40px 32px;
   color: white;
 }
 
 .sobre-selo {
-  color: #e9c9ff;
-  font-size: 12px;
+  color: #dceafa;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.04em;
 }
 
 .sobre-hero h1 {
   color: white;
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   margin: 16px 0;
   line-height: 1.2;
 }
 
 .sobre-hero p {
-  color: #e8ddec;
+  color: #eaf1f9;
   font-size: 16px;
   line-height: 1.8;
   max-width: 650px;
@@ -55,19 +60,20 @@
 }
 
 .sobre-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
   border-radius: 16px;
   padding: 30px;
 }
 
 .sobre-card h2 {
+  color: var(--cor-texto);
   font-size: 22px;
   margin: 0 0 20px;
 }
 
 .sobre-card p {
-  color: var(--text);
+  color: var(--cor-texto-secundario);
   font-size: 15px;
   line-height: 1.8;
   margin-bottom: 12px;
@@ -76,16 +82,17 @@
 /* TECNOLOGIAS */
 
 .sobre-tecnologias-secao {
-  margin-top: 60px;
+  margin-top: 50px;
 }
 
 .sobre-tecnologias-secao h2 {
+  color: var(--cor-texto);
   font-size: 26px;
   margin-bottom: 12px;
 }
 
 .sobre-tecnologias-secao p {
-  color: var(--text);
+  color: var(--cor-texto-secundario);
   margin-bottom: 24px;
 }
 
@@ -96,9 +103,9 @@
 }
 
 .sobre-tecnologias span {
-  background: var(--accent-bg);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
+  background: var(--cor-azul-fundo);
+  color: var(--cor-azul);
+  border: 1px solid var(--cor-borda);
   border-radius: 10px;
   padding: 10px 18px;
   font-size: 14px;
@@ -108,7 +115,7 @@
 /* EQUIPE */
 
 .sobre-equipe {
-  margin-top: 65px;
+  margin-top: 55px;
 }
 
 .sobre-titulo-secao {
@@ -116,50 +123,49 @@
 }
 
 .sobre-titulo-secao span {
-  color: var(--accent);
-  font-size: 12px;
+  color: var(--cor-azul);
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.04em;
 }
 
 .sobre-titulo-secao h2 {
+  color: var(--cor-texto);
   font-size: 28px;
   margin: 14px 0;
 }
 
 .sobre-titulo-secao p {
-  color: var(--text);
+  color: var(--cor-texto-secundario);
   line-height: 1.7;
 }
 
 .sobre-integrantes {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(180px, 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
 }
 
 .sobre-integrante {
-  background: var(--social-bg);
-  border: 1px solid var(--border);
+  background: var(--cor-card-suave);
+  border: 1px solid var(--cor-borda);
   border-radius: 16px;
   text-align: center;
   padding: 30px 16px;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sobre-integrante:hover {
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(24, 36, 59, 0.08);
 }
 
 .sobre-avatar {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: var(--accent-bg);
-  color: var(--accent);
+  background: var(--cor-azul-fundo);
+  color: var(--cor-azul);
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -168,13 +174,14 @@
 }
 
 .sobre-integrante h3 {
+  color: var(--cor-texto);
   font-size: 16px;
   margin: 0 0 8px;
   overflow-wrap: anywhere;
 }
 
 .sobre-integrante p {
-  color: var(--text);
+  color: var(--cor-texto-terciario);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -182,9 +189,9 @@
 /* INFORMAÇÕES ACADÊMICAS */
 
 .sobre-academico {
-  margin-top: 65px;
+  margin-top: 55px;
   padding-top: 35px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--cor-borda);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -192,40 +199,65 @@
 }
 
 .sobre-academico h2 {
+  color: var(--cor-texto);
   font-size: 24px;
   margin-bottom: 20px;
 }
 
 .sobre-academico p {
-  color: var(--text);
+  color: var(--cor-texto-secundario);
   margin-bottom: 10px;
   font-size: 14px;
 }
 
 .sobre-github {
   display: inline-block;
-  background: var(--accent);
+  background: var(--cor-azul);
   color: white;
   text-decoration: none;
   border-radius: 10px;
   padding: 13px 22px;
   font-weight: 600;
-  transition: opacity 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .sobre-github:hover {
-  opacity: 0.85;
+  background: var(--cor-azul-hover);
+}
+
+/* MODO ESCURO */
+
+@media (prefers-color-scheme: dark) {
+  .sobre-pagina {
+    --cor-azul: #8bbcf0;
+    --cor-azul-hover: #a7cef4;
+    --cor-azul-fundo: #26384d;
+    --cor-borda: #39485b;
+    --cor-card: #1c2634;
+    --cor-card-suave: #202d3d;
+    --cor-texto: #f1f5f9;
+    --cor-texto-secundario: #c1ccda;
+    --cor-texto-terciario: #aab8c9;
+  }
+
+  .sobre-hero {
+    background: linear-gradient(120deg, #183653, #28577f);
+  }
+
+  .sobre-github:hover {
+    color: #18243b;
+  }
 }
 
 /* RESPONSIVIDADE */
 
 @media (max-width: 768px) {
   .sobre-pagina {
-    padding: 20px 16px 50px;
+    padding: 20px 16px 40px;
   }
 
   .sobre-hero {
-    padding: 35px 25px;
+    padding: 28px 22px;
   }
 
   .sobre-informacoes {
