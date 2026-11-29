@@ -1,4 +1,4 @@
-import { useLivro } from './useLivro'
+import { useLivro } from './UseLivro.ts'
 import './Details.css'
 
 interface DetailsProps {
@@ -7,14 +7,12 @@ interface DetailsProps {
 
 /**
  * Extrai só o ano de datas como "2019-05-14" ou "2019".
+ * Remove tags HTML da sinopse. O DOMParser extrai só o texto, sem executar scripts.
  */
 function extrairAno(data?: string): string {
     return data?.slice(0, 4) || 'Ano não informado'
 }
 
-/**
- * Remove tags HTML da sinopse. O DOMParser extrai só o texto, sem executar scripts.
- */
 function removerTags(html: string): string {
     return new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 }
