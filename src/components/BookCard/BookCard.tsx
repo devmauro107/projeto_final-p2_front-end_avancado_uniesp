@@ -26,7 +26,7 @@ export function BookCard({ livro, onAbrirDetalhes }: BookCardProps) {
         ) : (
           <Box role="img" aria-label="Capa não disponível" sx={{ textAlign: 'center', color: 'text.secondary' }}>
             <MenuBookIcon sx={{ fontSize: 40 }} />
-            <Typography variant="caption" display="block">Sem capa</Typography>
+            <Typography variant="caption" sx={{ display: 'block' }}>Sem capa</Typography>
           </Box>
         )}
       </Box>
