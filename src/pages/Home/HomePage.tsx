@@ -103,7 +103,7 @@ export function HomePage({ onAbrirDetalhes }: HomePageProps) {
       </Box>
 
       <Box component="section" id="catalogo" aria-labelledby="titulo-livros">
-        <Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'flex-start', sm: 'flex-end' }} justifyContent="space-between" spacing={1} sx={{ mb: 3, pb: 2, borderBottom: 1, borderColor: 'divider' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ alignItems: { xs: 'flex-start', sm: 'flex-end' }, justifyContent: 'space-between', mb: 3, pb: 2, borderBottom: 1, borderColor: 'divider' }}>
           <Box>
             <Typography variant="overline" color="primary" sx={{ fontWeight: 700 }}>CATÁLOGO DE LEITURA</Typography>
             <Typography id="titulo-livros" component="h2" variant="h4" color="primary" sx={{ overflowWrap: 'anywhere' }}>{consulta.titulo}</Typography>

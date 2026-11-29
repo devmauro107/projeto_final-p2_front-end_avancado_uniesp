@@ -4,7 +4,6 @@
     margin: 40px auto;
     padding: 24px;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #2c3e50;
 }
 
 /* Área superior: Capa ao lado das informações (Desktop) */
@@ -30,8 +29,8 @@
     align-items: center;
     justify-content: center;
     aspect-ratio: 2 / 3;
-    background: #d9d9d9;
-    color: #555;
+    background: var(--mui-palette-action-selected);
+    color: var(--mui-palette-text-secondary);
     font-weight: bold;
     box-shadow: none;
 }
@@ -45,13 +44,12 @@
     font-size: 2rem;
     margin-top: 0;
     margin-bottom: 8px;
-    color: #1a252f;
     line-height: 1.2;
 }
 
 .detalhes-autores {
     font-size: 1.1rem;
-    color: #5f6b6c;
+    color: var(--mui-palette-text-secondary);
     margin-bottom: 20px;
 }
 
@@ -64,30 +62,28 @@
 }
 
 .badge {
-    background-color: #ecf0f1;
+    background-color: var(--mui-palette-action-selected);
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 0.85rem;
-    color: #34495e;
 }
 
 /* Seção da Sinopse */
 .detalhes-sinopse-secao {
-    background: #ffffff;
-    border-top: 1px solid #e2e8f0;
+    background: var(--mui-palette-background-paper);
+    border-top: 1px solid var(--mui-palette-divider);
     padding-top: 24px;
 }
 
 .detalhes-sinopse-titulo {
     font-size: 1.3rem;
     margin-bottom: 12px;
-    color: #1a252f;
 }
 
 .detalhes-sinopse-texto {
     font-size: 1rem;
     line-height: 1.7;
-    color: #4a5568;
+    color: var(--mui-palette-text-secondary);
     text-align: left;
 }
 
@@ -101,9 +97,9 @@
 }
 
 .detalhes-erro {
-    background-color: #fff5f5;
-    border: 1px solid #feb2b2;
-    color: #c53030;
+    background-color: var(--mui-palette-Alert-errorStandardBg);
+    border: 1px solid var(--mui-palette-error-main);
+    color: var(--mui-palette-Alert-errorColor);
 }
 
 /* Botões do estado de erro (ex.: "Tentar novamente") */
@@ -125,11 +121,11 @@
 }
 
 .detalhes-acoes button:hover {
-    background: rgba(0, 0, 0, 0.06);
+    background: var(--mui-palette-action-hover);
 }
 
 .detalhes-acoes button:focus-visible {
-    outline: 3px solid #4d90fe;
+    outline: 3px solid var(--mui-palette-primary-main);
     outline-offset: 2px;
 }
 
