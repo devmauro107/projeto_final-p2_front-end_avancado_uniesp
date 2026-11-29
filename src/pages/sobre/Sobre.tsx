@@ -152,11 +152,11 @@ export function Sobre() {
           rel="noopener noreferrer"
           className="sobre-github"
         >
-          Se interessou? Confira o repositório do projeto no GitHub!
+          Se interessou? Clique aqui e confira o repositório do projeto no GitHub!
         </a>
 
       </section>
 
     </main>
-  );
+  );  
 }
