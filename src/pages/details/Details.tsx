@@ -1,112 +1,103 @@
-
-import { useEffect, useState } from 'react'
-import type { Livro } from '../../types/Livro/Livro'
-import { LivroService } from '../../services/LivroService'
+import { useLivro } from './useLivro'
 import './Details.css'
 
-/**
- * Componente da Tela de Detalhes do Livro.
- *
- * Atende aos requisitos da 2ª Avaliação de Frontend Avançado (UNIESP):
- * - Exibição completa de capa ampliada, sinopse, autores, editora, ano, páginas e ISBN.
- * - Gerenciamento de estados de carregamento (loading), erro de rede/cota e sucesso.
- * - Layout responsivo adaptável para celulares, tablets e desktops (Details.css).
- * - Carregamento dos dados do livro por ID.
- *
- * @author Mauro Sérgio
- * @param {DetailsProps} props - Propriedades da tela, incluindo o idLivro opcional.
- * @returns {JSX.Element} Interface estruturada com os detalhes da obra literária.
- */
 interface DetailsProps {
-    idLivro?: string;
+    idLivro?: string
 }
 
-export function Details({ idLivro = 'zyTCAlFPjgYC' }: DetailsProps) {
-    const [carregando, setCarregando] = useState<boolean>(true);
-    const [livro, setLivro] = useState<Livro | null>(null);
-    const [erro, setErro] = useState<string | null>(null);
+/**
+ * Extrai só o ano de datas como "2019-05-14" ou "2019".
+ */
+function extrairAno(data?: string): string {
+    return data?.slice(0, 4) || 'Ano não informado'
+}
 
-    useEffect(() => {
-        let ativo = true;
+/**
+ * Remove tags HTML da sinopse. O DOMParser extrai só o texto, sem executar scripts.
+ */
+function removerTags(html: string): string {
+    return new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
+}
 
-        async function carregarLivro() {
-            try {
-                const dadosDoLivro = await LivroService.obterPorId(idLivro);
-
-                if (ativo) {
-                    setLivro(dadosDoLivro);
-                    setErro(null);
-                }
-            } catch {
-                if (ativo) {
-                    setLivro(null);
-                    setErro('Não foi possível carregar os detalhes do livro.');
-                }
-            } finally {
-                if (ativo) {
-                    setCarregando(false);
-                }
-            }
-        }
-
-        carregarLivro();
-
-        return () => {
-            ativo = false;
-        };
-    }, [idLivro]);
+/**
+ * Tela de detalhes do livro.
+ * Exibe capa, autores, editora, ano, páginas, ISBN e sinopse,
+ * tratando os estados de carregamento, erro e sucesso.
+ * A busca dos dados fica no hook useLivro.
+ */
+export function Details({ idLivro }: DetailsProps) {
+    const { livro, carregando, erro, tentarNovamente } = useLivro(idLivro)
 
     if (carregando) {
         return (
-            <h2 className="detalhes-alerta">
+            <p className="detalhes-alerta" role="status">
                 ⏳ Carregando detalhes do livro...
-            </h2>
-        );
+            </p>
+        )
     }
 
     if (erro || !livro) {
         return (
-            <h2 className="detalhes-alerta detalhes-erro">
-                ❌ {erro || 'Livro não encontrado.'}
-            </h2>
-        );
+            <div className="detalhes-alerta detalhes-erro" role="alert">
+                <p>{erro || 'Livro não encontrado.'}</p>
+                {idLivro && (
+                    <div className="detalhes-acoes">
+                        <button type="button" onClick={tentarNovamente}>
+                            Tentar novamente
+                        </button>
+                    </div>
+                )}
+            </div>
+        )
     }
 
+    /**
+     * Exibe os detalhes do livro.
+     */
     return (
         <div className="detalhes-container">
             <div className="detalhes-header">
-                <img
-                    src={livro.capaUrl}
-                    alt={livro.titulo}
-                    className="detalhes-capa"
-                />
+                {livro.capaUrl ? (
+                    <img
+                        src={livro.capaUrl}
+                        alt={`Capa do livro ${livro.titulo}`}
+                        className="detalhes-capa"
+                    />
+                ) : (
+                    <div
+                        className="detalhes-capa detalhes-capa-vazia"
+                        role="img"
+                        aria-label="Capa indisponível"
+                    >
+                        Sem capa
+                    </div>
+                )}
 
                 <div className="detalhes-info">
-                    <h1 className="detalhes-titulo">
-                        {livro.titulo}
-                    </h1>
-
+                    <h1 className="detalhes-titulo">{livro.titulo}</h1>
                     <p className="detalhes-autores">
-                        <strong>Autor(es):</strong> {livro.autores.join(', ')}
+                        {livro.autores?.length
+                            ? livro.autores.join(', ')
+                            : 'Autor não informado'}
                     </p>
 
-                    <p>
-                        <strong>Editora:</strong> {livro.editora} ({livro.dataPublicacao})
-                    </p>
-
-                    <p>
-                        <strong>Páginas:</strong> {livro.numeroPaginas} | <strong>ISBN:</strong> {livro.isbn}
-                    </p>
+                    <div className="detalhes-metadados">
+                        <span className="badge">Editora: {livro.editora || 'Não informada'}</span>
+                        <span className="badge">Ano: {extrairAno(livro.dataPublicacao)}</span>
+                        <span className="badge">Páginas: {livro.numeroPaginas ?? '—'}</span>
+                        <span className="badge">ISBN: {livro.isbn || '—'}</span>
+                    </div>
                 </div>
             </div>
 
-            <hr />
-
-            <h3>Sinopse</h3>
-
-            <p className="detalhes-sinopse-texto">
-                {livro.descricao}
-            </p>
+            <section className="detalhes-sinopse-secao">
+                <h2 className="detalhes-sinopse-titulo">Sinopse</h2>
+                <p className="detalhes-sinopse-texto">
+                    {livro.descricao
+                        ? removerTags(livro.descricao)
+                        : 'Sinopse não disponível.'}
+                </p>
+            </section>
         </div>
-    );
+    )
 }
