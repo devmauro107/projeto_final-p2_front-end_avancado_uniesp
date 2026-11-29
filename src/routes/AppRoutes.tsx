@@ -3,29 +3,7 @@ import { Routes, Route, Link, useParams } from 'react-router-dom';
 import { Box, Button, Container, Typography } from '@mui/material';
 
 import { Details } from '../pages/details/Details';
-
-function Home() {
-  return (
-    <Box>
-      <Typography variant="h3" color="primary" gutterBottom>
-        Biblioteca Digital
-      </Typography>
-
-      <Typography variant="body1" gutterBottom>
-        Página inicial da aplicação.
-      </Typography>
-
-      <Button
-        component={Link}
-        to="/livro/zyTCA1FPjgYC"
-        variant="contained"
-        sx={{ mt: 2 }}
-      >
-        Testar detalhes de um livro
-      </Button>
-    </Box>
-  );
-}
+import { HomePage } from '../pages/Home';
 
 function DetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -88,7 +66,7 @@ export default function AppRoutes() {
   return (
     <Container maxWidth="lg" sx={{ py: 6 }}>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/livro/:id" element={<DetailsPage />} />
         <Route path="/sobre" element={<About />} />
         <Route path="*" element={<NotFound />} />
