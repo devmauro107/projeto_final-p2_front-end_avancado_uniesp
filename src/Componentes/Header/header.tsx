@@ -27,13 +27,29 @@ export function Header() {
           Detalhes
         </NavLink>
 
+        
+
         <NavLink
           to="/sobre"
           className={({ isActive }) =>
             isActive ? 'biblioteca-link ativo' : 'biblioteca-link'
           }
+
+          
         >
           Sobre
+        </NavLink>
+
+        
+
+        <NavLink
+          to="/favoritos"
+          className={({ isActive }) =>
+            isActive ? 'biblioteca-link ativo' : 'biblioteca-link'
+          }
+
+        >
+          Favoritos
         </NavLink>
       </nav>
 
