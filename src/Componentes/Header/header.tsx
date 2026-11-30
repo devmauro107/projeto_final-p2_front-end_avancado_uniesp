@@ -24,7 +24,7 @@ export function Header() {
             isActive ? 'biblioteca-link ativo' : 'biblioteca-link'
           }
         >
-          Detalhes
+          Início
         </NavLink>
 
         
