@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import type { Livro } from '../../types/Livro/Livro'
 import { useLivro } from './UseLivro.ts'
-import { Spinner } from '../../Componentes/Spinner/Spinner'
+import { Spinner } from '../../components/Spinner/Spinner.tsx'
 import './Details.css'
 
 /**
