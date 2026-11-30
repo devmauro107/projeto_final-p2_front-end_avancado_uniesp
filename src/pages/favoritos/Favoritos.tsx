@@ -68,7 +68,7 @@ export function Favoritos() {
                 </p>
 
                 <Link
-                  to="/"
+                  to= {`/livro/${livro.id}`}
                   className="favorito-detalhes"
                 >
                   Ver detalhes
