@@ -1,9 +1,9 @@
 
 import { Routes, Route, Link, useParams } from 'react-router-dom';
 import { Box, Button, Container, Typography } from '@mui/material';
-
 import { Details } from '../pages/details/Details';
 import { HomePage } from '../pages/Home';
+import { Favoritos } from '../pages/Favoritos/Favoritos';
 
 function DetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -69,6 +69,11 @@ export default function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/livro/:id" element={<DetailsPage />} />
         <Route path="/sobre" element={<About />} />
+
+        {/* Página de livros favoritos */}
+        <Route path="/favoritos" element={<Favoritos />} />
+
+        {/* Página não encontrada */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Container>

@@ -1,33 +1,30 @@
 
-import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
-import MenuBookIcon from '@mui/icons-material/MenuBook';
-import { Link } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 
+import { Header } from './Componentes/Header/header';
+import { Footer } from './Componentes/Footer/footer';
 import AppRoutes from './routes/AppRoutes';
+
+import './App.css';
 
 function App() {
   return (
-    <Box sx={{ minHeight: '100vh' }}>
-      <AppBar position="static">
-        <Toolbar sx={{ flexWrap: 'wrap', gap: 1, py: 1 }}>
-          <MenuBookIcon sx={{ mr: 1 }} />
+    <BrowserRouter>
+      <div className="site-layout">
 
-          <Typography variant="h6" sx={{ flexGrow: 1 }}>
-            Biblioteca Digital
-          </Typography>
+        {/* HEADER */}
+        <Header />
 
-          <Button color="inherit" component={Link} to="/">
-            Início
-          </Button>
+        {/* CONTEÚDO DAS PÁGINAS */}
+        <main className="site-content">
+          <AppRoutes />
+        </main>
 
-          <Button color="inherit" component={Link} to="/sobre">
-            Sobre
-          </Button>
-        </Toolbar>
-      </AppBar>
+        {/* FOOTER */}
+        <Footer />
 
-      <AppRoutes />
-    </Box>
+      </div>
+    </BrowserRouter>
   );
 }
 
