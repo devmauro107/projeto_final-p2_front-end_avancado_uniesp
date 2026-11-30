@@ -3,7 +3,8 @@ import { Routes, Route, Link, useParams } from 'react-router-dom';
 import { Box, Button, Container, Typography } from '@mui/material';
 import { Details } from '../pages/details/Details';
 import { HomePage } from '../pages/Home';
-import { Favoritos } from '../pages/Favoritos/Favoritos';
+import { Favoritos } from '../pages/favoritos/Favoritos';
+
 
 function DetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -24,6 +25,7 @@ function DetailsPage() {
   );
 }
 
+
 function About() {
   return (
     <Box>
@@ -35,9 +37,15 @@ function About() {
         Aplicação desenvolvida para a disciplina de
         Tecnologia para Front-End Avançado da UNIESP.
       </Typography>
+
+      <Typography sx={{ mt: 2 }}>
+        <strong>Discentes:</strong> João Lucas, Letícia Santos,
+        Mauro Sérgio, Marcelo Pereira e Samanta Hellen.
+      </Typography>
     </Box>
   );
 }
+
 
 function NotFound() {
   return (

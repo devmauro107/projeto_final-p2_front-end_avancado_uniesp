@@ -53,7 +53,7 @@ export function Sobre() {
             A Biblioteca Virtual é um projeto acadêmico
             desenvolvido com o objetivo de proporcionar
             uma experiência intuitiva na busca e
-            visualização de informações sobre livros balblablabla.
+            visualização de informações sobre livros.
           </p>
 
           <p>
