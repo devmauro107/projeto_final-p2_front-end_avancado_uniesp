@@ -1,6 +1,4 @@
 
-import { BrowserRouter } from 'react-router-dom';
-
 import { Header } from './Componentes/Header/header';
 import { Footer } from './Componentes/Footer/footer';
 import AppRoutes from './routes/AppRoutes';
@@ -9,22 +7,20 @@ import './App.css';
 
 function App() {
   return (
-    <BrowserRouter>
-      <div className="site-layout">
+    <div className="site-layout">
 
-        {/* HEADER */}
-        <Header />
+      {/* HEADER */}
+      <Header />
 
-        {/* CONTEÚDO DAS PÁGINAS */}
-        <main className="site-content">
-          <AppRoutes />
-        </main>
+      {/* CONTEÚDO DAS PÁGINAS */}
+      <main className="site-content">
+        <AppRoutes />
+      </main>
 
-        {/* FOOTER */}
-        <Footer />
+      {/* FOOTER */}
+      <Footer />
 
-      </div>
-    </BrowserRouter>
+    </div>
   );
 }
 
