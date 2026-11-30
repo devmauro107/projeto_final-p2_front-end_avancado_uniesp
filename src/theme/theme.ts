@@ -1,24 +1,33 @@
+
 import { createTheme } from '@mui/material/styles';
+
+const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 const theme = createTheme({
   palette: {
-    mode: 'light',
+    mode: isDarkMode ? 'dark' : 'light',
+
     primary: {
-      main: '#1E3A5F',
-      contrastText: '#FFFFFF',
+      main: isDarkMode ? '#8BBcf0' : '#245B91',
+      contrastText: isDarkMode ? '#142235' : '#FFFFFF',
     },
+
     secondary: {
-      main: '#C49A6C',
-      contrastText: '#17202A',
+      main: isDarkMode ? '#A9C8E8' : '#52769C',
+      contrastText: isDarkMode ? '#142235' : '#FFFFFF',
     },
+
     background: {
-      default: '#F5F3EF',
-      paper: '#FFFFFF',
+      default: isDarkMode ? '#142235' : '#F4F7FB',
+      paper: isDarkMode ? '#1C2D42' : '#FFFFFF',
     },
+
     text: {
-      primary: '#1F2937',
-      secondary: '#64748B',
+      primary: isDarkMode ? '#F1F5FB' : '#183153',
+      secondary: isDarkMode ? '#C3D0DF' : '#465A73',
     },
+
+    divider: isDarkMode ? '#30445D' : '#DCE4EF',
   },
 
   typography: {
