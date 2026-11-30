@@ -1,6 +1,6 @@
 
-import { Header } from './Componentes/Header/header';
-import { Footer } from './Componentes/Footer/footer';
+import { Header } from './components/Header/header';
+import { Footer } from './components/Footer/footer';
 import AppRoutes from './routes/AppRoutes';
 
 import './App.css';
